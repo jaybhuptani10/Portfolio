@@ -1,12 +1,12 @@
 import Card from "./Card";
-import cinevault from "./Images/cinevault.jpg";
+import philmyyshitt from "./Images/philmyyshitt.jpg";
 import elderly from "./Images/Elderly.png";
 import uptodate from "./Images/uptodate.png";
 import ecoEats from "./Images/Eco Eats.png";
 import kuNotespedia from "./Images/KuNotespedia.jpg";
 import jawaan from "./Images/Jawaan.png";
 import securePass from "./Images/Pass.png";
-import duotrack from "./Images/duotrack.png";
+import duotrack from "./Images/duotrack.jpg";
 import { RevealOnScroll } from "../../utils/Reveal";
 import { SectionHeader } from "../../utils/SectionHeader";
 import { profile } from "../../../data/portfolio";
@@ -17,10 +17,10 @@ const featured = [
     Title: "DuoTrack",
     tagline: "AI-powered productivity for long-distance couples",
     Img: duotrack,
-    Stack: "MERN, Socket.io, Gemini AI, Playwright",
+    Stack: "MERN, Socket.io, Gemini AI, PWA",
     highlights: [
       "Real-time tracking over Socket.io with Gemini-powered insights for long-distance couples; 5 active pairs.",
-      "Selenium and Playwright end-to-end tests run in GitHub Actions on every push.",
+      "Shared tasks, habits, streaks, focus time and expenses, installable as a PWA.",
     ],
     link: "https://duotrack.vercel.app",
   },
@@ -37,13 +37,13 @@ const featured = [
     link: "https://earlyaidd.vercel.app/",
   },
   {
-    Title: "CineVault",
-    tagline: "Social movie platform",
-    Img: cinevault,
+    Title: "philmyyshitt",
+    tagline: "Your film diary · formerly CineVault",
+    Img: philmyyshitt,
     Stack: "MongoDB, Express, React, Node.js",
     highlights: [
       "Recommendation engine and real-time messaging for tracking and discussing 1,000+ movie titles, with custom watch-lists.",
-      "Selenium and Playwright end-to-end tests for sign-in, search and watch-list flows.",
+      "Track, rate and list Bollywood, South and world cinema, then share lists with a link.",
     ],
     link: "https://cine-vaultt.vercel.app/",
   },

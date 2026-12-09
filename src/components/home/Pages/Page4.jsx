@@ -1,4 +1,6 @@
+import { useRef } from "react";
 import PropTypes from "prop-types";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Briefcase, MapPin } from "lucide-react";
 import { RevealOnScroll } from "../../utils/Reveal";
 import { SectionHeader } from "../../utils/SectionHeader";
@@ -25,6 +27,10 @@ const Highlight = ({ text }) => {
 Highlight.propTypes = { text: PropTypes.string.isRequired };
 
 const Page4 = () => {
+  const listRef = useRef(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 70%", "end 60%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+
   return (
     <section className="min-h-screen py-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -35,11 +41,16 @@ const Page4 = () => {
           subtitle="From satellite data at ISRO to enterprise API integrations: building, shipping and supporting software that people rely on."
         />
 
-        <ol className="relative">
+        <ol ref={listRef} className="relative">
           {/* Timeline rail */}
           <div
             aria-hidden
-            className="absolute left-[11px] md:left-[180px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent"
+            className="absolute left-[11px] md:left-[180px] top-2 bottom-2 w-px bg-white/10 dark:bg-gray-900/10"
+          />
+          <motion.div
+            aria-hidden
+            style={{ scaleY: fill }}
+            className="absolute left-[11px] md:left-[180px] top-2 bottom-2 w-px origin-top bg-gradient-to-b from-blue-400 via-purple-500 to-pink-500 shadow-[0_0_10px_rgba(96,165,250,0.7)]"
           />
 
           {experiences.map((exp, index) => (
@@ -48,9 +59,14 @@ const Page4 = () => {
                 <div className="md:grid md:grid-cols-[180px_1fr] md:gap-10">
                   {/* Date column (desktop) */}
                   <div className="hidden md:block pt-6 pr-6 text-right">
-                    <p className="text-sm font-mono text-gray-400 dark:text-gray-600 whitespace-nowrap">
-                      {exp.duration}
-                    </p>
+                    {exp.duration.split(" · ").map((d) => (
+                      <p
+                        key={d}
+                        className="text-sm font-mono text-gray-400 dark:text-gray-600 leading-6 whitespace-nowrap"
+                      >
+                        {d}
+                      </p>
+                    ))}
                   </div>
 
                   {/* Dot */}
@@ -64,7 +80,7 @@ const Page4 = () => {
                   />
 
                   {/* Card */}
-                  <article className="group rounded-2xl p-6 md:p-7 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-blue-400/30 dark:hover:border-blue-600/30 transition-colors">
+                  <article className="spotlight group rounded-2xl p-6 md:p-7 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-blue-400/30 dark:hover:border-blue-600/30 transition-colors">
                     <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
                       <h3 className="text-xl md:text-2xl font-bold text-white dark:text-gray-900">
                         {exp.role}
@@ -79,7 +95,7 @@ const Page4 = () => {
                       {exp.company}
                     </p>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 mb-5 text-sm text-gray-400 dark:text-gray-600">
-                      <span className="md:hidden font-mono">{exp.duration}</span>
+                      <span className="md:hidden font-mono">{exp.duration.replace(" · ", ", ")}</span>
                       {exp.focus && (
                         <span className="inline-flex items-center gap-1.5">
                           <Briefcase size={14} className="text-current" /> {exp.focus}

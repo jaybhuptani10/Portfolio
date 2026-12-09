@@ -31,7 +31,7 @@ const toneClasses = {
 };
 
 const cardBase =
-  "rounded-3xl border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-md shadow-xl";
+  "spotlight rounded-3xl border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-md shadow-xl";
 
 const Strong = ({ children }) => (
   <strong className="font-semibold text-white dark:text-gray-900">{children}</strong>
@@ -56,20 +56,19 @@ const Page2 = () => {
                   <p>
                     I&apos;m a <Strong>Full Stack Engineer</Strong> with a B.Tech in Computer
                     Science & Engineering (2026). I build production web and mobile products with
-                    React, Node.js, Python and AWS, and I care most about{" "}
+                    React, Next.js, Node.js, PostgreSQL and AWS, and I care most about{" "}
                     <Strong>reliable backends</Strong> and a <Strong>clean developer experience</Strong>.
                   </p>
                   <p>
-                    Right now I work on <Strong>API & SDK integrations</Strong> at Eurusys in the UAE,
-                    tracing auth flows and request/response failures to root cause for enterprise
-                    clients, and I built the internal docs portal (Next.js, Fastify, PostgreSQL) that
-                    50+ clients now onboard with. Before that I built a
+                    At Eurusys in the UAE I built a <Strong>documentation platform</Strong> (Next.js,
+                    TypeScript, Fastify, PostgreSQL) that 50+ enterprise clients use, and I debug
+                    API and SDK integrations end to end, from auth flows to production go-live.
+                    Before that I built a
                     WebGIS platform at <Strong>ISRO&apos;s Space Applications Centre</Strong> rendering
                     200K+ geospatial points, and shipped enterprise MERN apps on AWS.
                   </p>
                   <p>
-                    I write <Strong>Selenium and Playwright</Strong> tests that run in GitHub
-                    Actions and Jenkins. Outside of product work I&apos;m the{" "}
+                    Outside of product work I&apos;m the{" "}
                     <Strong>first author of an IEEE paper</Strong> on NLP matchmaking, won Code
                     Unnati 3.0 against 700+ teams with an IoT health monitor, and led workshops for
                     300+ students as GeeksforGeeks Campus Mantri.

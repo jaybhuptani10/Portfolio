@@ -19,6 +19,7 @@ import OverlayNav from "../nav/OverlayNav";
 import { Plane } from "lucide-react";
 import { useScroll } from "../utils/SmoothScroll";
 import Slider from "./Pages/Slider";
+import WebShooter from "../fun/WebShooter";
 
 const SECTIONS = [
   { id: "page1", name: "Home" },
@@ -49,6 +50,8 @@ const Home = () => {
   const [currentPage, setCurrentPage] = useState("Home");
   const [lightMode, setLightMode] = useState(false);
   const [isFlying, setIsFlying] = useState(false);
+  const [webMode, setWebMode] = useState(false);
+  const toggleWeb = useCallback(() => setWebMode((w) => !w), []);
 
   const lenisRef = useScroll();
 
@@ -147,13 +150,31 @@ const Home = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [refs]);
 
-  // Close overlay menu with Escape
+  // Close overlay menu with Escape, and pause page scrolling while it is open
   useEffect(() => {
     if (!navbar) return;
+    const lenis = lenisRef?.current;
+    lenis?.stop();
     const onKey = (e) => e.key === "Escape" && setNavbar(false);
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [navbar]);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      lenis?.start();
+    };
+  }, [navbar, lenisRef]);
+
+  // Cursor spotlight: feed pointer position into the hovered .spotlight card
+  useEffect(() => {
+    const onMove = (e) => {
+      const el = e.target.closest?.(".spotlight");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--my", `${e.clientY - r.top}px`);
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
+  }, []);
 
   const sectionClass = "inside-class w-full dark:bg-[#F1DEDC] scroll-mt-0";
 
@@ -199,7 +220,7 @@ const Home = () => {
           <div className="theme-shifter z-20">
             <Slider setLightMode={setLightMode} />
           </div>
-          <Page1 onNavigate={handleNavigation} />
+          <Page1 onNavigate={handleNavigation} webMode={webMode} onToggleWeb={toggleWeb} />
         </section>
 
         <section id="page2" ref={page2Ref} className={sectionClass}>
@@ -232,6 +253,8 @@ const Home = () => {
           onNavigate={handleNavigation}
         />
       </div>
+
+      <WebShooter enabled={webMode && !navbar} onToggle={toggleWeb} />
 
       <AnimatePresence>
         {navbar && (

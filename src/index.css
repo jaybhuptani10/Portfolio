@@ -93,3 +93,66 @@ button {
     scroll-behavior: auto !important;
   }
 }
+
+/* Cursor spotlight on cards: Home.jsx sets --mx / --my on the hovered .spotlight element */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(96, 165, 250, 0.14),
+    transparent 45%
+  );
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  padding: 1px;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(147, 197, 253, 0.6),
+    transparent 40%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+.dark .spotlight::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(37, 99, 235, 0.1),
+    transparent 45%
+  );
+}
+
+/* Web-shooter easter egg */
+html.web-mode,
+html.web-mode body,
+html.web-mode section,
+html.web-mode div,
+html.web-mode p,
+html.web-mode h1,
+html.web-mode h2,
+html.web-mode h3,
+html.web-mode span {
+  cursor: crosshair;
+}

@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { motion } from "framer-motion";
 import { RevealOnScroll } from "./Reveal";
 
 // Consistent heading block used by every section: "01 / About" eyebrow,
@@ -11,7 +12,13 @@ export const SectionHeader = ({ index, eyebrow, title, subtitle, align = "center
       <RevealOnScroll>
         <span className="inline-flex items-center gap-3 font-mono text-xs md:text-sm uppercase tracking-[0.3em] text-blue-300/80 dark:text-blue-700 mb-4">
           <span className="text-blue-400 dark:text-blue-600">{index}</span>
-          <span className="h-px w-8 bg-blue-400/50 dark:bg-blue-600/50" />
+          <motion.span
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="h-px w-8 origin-left bg-blue-400/50 dark:bg-blue-600/50"
+          />
           {eyebrow}
         </span>
       </RevealOnScroll>

@@ -1,7 +1,25 @@
 import { ExternalLink, Github, ArrowUpRight, Award } from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import PropTypes from "prop-types";
 
 const Card = ({ project, compact = false }) => {
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 200, damping: 20 });
+  const sy = useSpring(my, { stiffness: 200, damping: 20 });
+  const rotateX = useTransform(sy, [-0.5, 0.5], ["5deg", "-5deg"]);
+  const rotateY = useTransform(sx, [-0.5, 0.5], ["-5deg", "5deg"]);
+  const onMove = (e) => {
+    if (reduce) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width - 0.5);
+    my.set((e.clientY - r.top) / r.height - 0.5);
+  };
+  const onLeave = () => {
+    mx.set(0);
+    my.set(0);
+  };
   const stackItems = project.Stack ? project.Stack.split(",").map((s) => s.trim()) : [];
 
   if (compact) {
@@ -10,13 +28,13 @@ const Card = ({ project, compact = false }) => {
         href={project.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group flex gap-4 items-center h-full rounded-xl p-3 border border-white/10 dark:border-gray-900/10 bg-white/[0.03] dark:bg-white/60 hover:border-blue-400/40 dark:hover:border-blue-600/40 hover:bg-white/[0.06] transition-all"
+        className="spotlight group flex gap-4 items-center h-full rounded-xl p-3 border border-white/10 dark:border-gray-900/10 bg-white/[0.03] dark:bg-white/60 hover:border-blue-400/40 dark:hover:border-blue-600/40 hover:bg-white/[0.06] transition-all"
       >
         <img
           src={project.Img}
           alt=""
           loading="lazy"
-          className="w-20 h-14 rounded-lg object-cover flex-shrink-0"
+          className="w-20 h-14 rounded-lg object-cover flex-shrink-0 group-hover:scale-105 transition-transform duration-300"
         />
         <div className="min-w-0 flex-1">
           <p className="font-semibold text-gray-100 dark:text-gray-900 truncate group-hover:text-blue-300 dark:group-hover:text-blue-700 transition-colors">
@@ -33,7 +51,11 @@ const Card = ({ project, compact = false }) => {
   }
 
   return (
-    <article className="group relative flex flex-col h-full rounded-2xl overflow-hidden border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 hover:border-blue-400/30 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
+    <motion.article
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+      style={{ rotateX, rotateY, transformPerspective: 1000 }}
+      className="spotlight group relative flex flex-col h-full rounded-2xl overflow-hidden border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 hover:border-blue-400/30 hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-300">
       {/* Image */}
       <div className="relative aspect-[16/9] overflow-hidden">
         <img
@@ -112,7 +134,7 @@ const Card = ({ project, compact = false }) => {
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 };
 

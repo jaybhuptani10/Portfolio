@@ -12,7 +12,6 @@ import {
   Github,
   Linkedin,
   Instagram,
-  ArrowUpRight,
 } from "lucide-react";
 import { RevealOnScroll } from "../../utils/Reveal";
 import { SectionHeader } from "../../utils/SectionHeader";
@@ -71,7 +70,7 @@ const Page6 = () => {
           {/* Left column */}
           <div className="lg:col-span-3 flex flex-col gap-6">
             <RevealOnScroll>
-              <div className="rounded-3xl p-8 md:p-10 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 backdrop-blur-sm relative overflow-hidden">
+              <div className="spotlight rounded-3xl p-8 md:p-10 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 backdrop-blur-sm relative overflow-hidden">
                 <div className="absolute -top-24 -right-24 w-64 h-64 bg-blue-600/20 rounded-full blur-[90px] pointer-events-none" />
 
                 <p className="text-sm text-gray-400 dark:text-gray-600 mb-2">Drop me a line</p>
@@ -113,7 +112,7 @@ const Page6 = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 dark:border-gray-900/20 text-gray-200 dark:text-gray-800 font-semibold hover:border-blue-400 transition-colors"
                   >
-                    View résumé <ArrowUpRight size={18} className="text-current" />
+                    <FileText size={18} className="text-current" /> View resume
                   </a>
                 </div>
 
@@ -138,7 +137,7 @@ const Page6 = () => {
 
             {/* Recognitions */}
             <RevealOnScroll delay={0.1}>
-              <div className="rounded-3xl p-6 md:p-8 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 backdrop-blur-sm">
+              <div className="spotlight rounded-3xl p-6 md:p-8 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/80 dark:bg-white/80 backdrop-blur-sm">
                 <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-600 uppercase tracking-[0.2em] mb-4">
                   Recognition
                 </h3>

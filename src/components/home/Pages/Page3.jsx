@@ -29,7 +29,7 @@ export default function SkillsSection() {
             const { Icon, accent, text } = groupMeta[group.key] ?? groupMeta.languages;
             return (
               <RevealOnScroll key={group.key} delay={i * 0.08} className="h-full">
-                <div className="group relative h-full rounded-2xl p-6 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-white/20 dark:hover:border-gray-900/20 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                <div className="spotlight group relative h-full rounded-2xl p-6 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-white/20 dark:hover:border-gray-900/20 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
                   <div
                     className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accent} opacity-60 group-hover:opacity-100 transition-opacity`}
                   />
@@ -45,10 +45,14 @@ export default function SkillsSection() {
                     </span>
                   </div>
                   <ul className="flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
+                    {group.items.map((skill, j) => (
                       <motion.li
                         key={skill}
-                        whileHover={{ y: -2 }}
+                        initial={{ opacity: 0, y: 10, scale: 0.9 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                        viewport={{ once: true, margin: "-40px" }}
+                        transition={{ delay: 0.15 + j * 0.04, type: "spring", stiffness: 260, damping: 20 }}
+                        whileHover={{ y: -3, scale: 1.05 }}
                         className="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/5 dark:bg-gray-900/5 border border-white/10 dark:border-gray-900/10 text-gray-200 dark:text-gray-800 hover:border-blue-400/50 dark:hover:border-blue-600/40 transition-colors cursor-default"
                       >
                         {skill}

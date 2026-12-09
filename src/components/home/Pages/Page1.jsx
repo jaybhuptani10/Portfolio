@@ -13,9 +13,11 @@ import { MagneticButton } from "../../utils/MagneticButton";
 import { HackerText } from "../../utils/HackerText";
 import PropTypes from "prop-types";
 import StarBackground from "../StarBackground";
+import { CountUp } from "../../utils/CountUp";
+import HangingSpider from "../../fun/HangingSpider";
 import { profile, stats } from "../../../data/portfolio";
 
-const Page1 = ({ onNavigate }) => {
+const Page1 = ({ onNavigate, webMode = false, onToggleWeb }) => {
   const { roles } = profile;
   const [index, setIndex] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -34,6 +36,8 @@ const Page1 = ({ onNavigate }) => {
   const springY = useSpring(y, { stiffness: 200, damping: 30 });
   const rotateX = useTransform(springY, [-0.5, 0.5], ["8deg", "-8deg"]);
   const rotateY = useTransform(springX, [-0.5, 0.5], ["-8deg", "8deg"]);
+  const glowX = useTransform(springX, [-0.5, 0.5], ["-35vw", "35vw"]);
+  const glowY = useTransform(springY, [-0.5, 0.5], ["-30vh", "30vh"]);
 
   const handleMouseMove = (e) => {
     if (reduceMotion) return;
@@ -55,6 +59,14 @@ const Page1 = ({ onNavigate }) => {
       onMouseLeave={handleMouseLeave}
     >
       <StarBackground />
+      {onToggleWeb && <HangingSpider onClick={onToggleWeb} active={webMode} />}
+
+      {/* Cursor-following glow */}
+      <motion.div
+        aria-hidden
+        style={{ x: glowX, y: glowY }}
+        className="absolute left-1/2 top-1/2 -ml-[18rem] -mt-[18rem] w-[36rem] h-[36rem] rounded-full bg-[radial-gradient(circle,rgba(59,130,246,0.18),transparent_60%)] dark:bg-[radial-gradient(circle,rgba(59,130,246,0.12),transparent_60%)] pointer-events-none"
+      />
 
       {/* Ambient glows */}
       <div className="absolute top-1/4 -left-20 w-[30rem] h-[30rem] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
@@ -121,13 +133,13 @@ const Page1 = ({ onNavigate }) => {
 
         <RevealOnScroll delay={0.4}>
           <p className="max-w-2xl mx-auto text-gray-400 dark:text-gray-700 text-base md:text-xl leading-relaxed mb-10">
-            I ship production web and mobile products with{" "}
+            I build and ship production web apps with{" "}
             <span className="text-blue-300 dark:text-blue-700 font-semibold">React</span>,{" "}
-            <span className="text-purple-300 dark:text-purple-700 font-semibold">Node.js</span>,{" "}
-            <span className="text-pink-300 dark:text-pink-700 font-semibold">Python</span> and{" "}
-            <span className="text-amber-300 dark:text-amber-700 font-semibold">AWS</span>, from
-            geospatial dashboards at ISRO to enterprise API integrations, with a focus on
-            reliable, well-tested backends and clean developer experience.
+            <span className="text-purple-300 dark:text-purple-700 font-semibold">Next.js</span>,{" "}
+            <span className="text-pink-300 dark:text-pink-700 font-semibold">Node.js</span> and{" "}
+            <span className="text-amber-300 dark:text-amber-700 font-semibold">PostgreSQL</span>, from
+            geospatial dashboards at ISRO to a docs platform 50+ enterprise clients use, with a
+            focus on reliable backends and clean developer experience.
           </p>
         </RevealOnScroll>
 
@@ -164,13 +176,13 @@ const Page1 = ({ onNavigate }) => {
             {stats.map((s) => (
               <div
                 key={s.label}
-                className="flex flex-col items-center justify-center gap-1 px-4 py-5 bg-[#0a192f]/90 dark:bg-[#F1DEDC]/95 backdrop-blur"
+                className="group flex flex-col items-center justify-center gap-1 px-4 py-5 bg-[#0a192f]/90 dark:bg-[#F1DEDC]/95 backdrop-blur hover:bg-[#0F1624] dark:hover:bg-white/80 transition-colors cursor-default"
               >
                 <dt className="order-2 text-[11px] md:text-xs uppercase tracking-wider text-gray-400 dark:text-gray-600">
                   {s.label}
                 </dt>
-                <dd className="order-1 text-2xl md:text-3xl font-bold text-white dark:text-gray-900">
-                  {s.value}
+                <dd className="order-1 text-2xl md:text-3xl font-bold text-white dark:text-gray-900 group-hover:text-blue-300 dark:group-hover:text-blue-700 group-hover:-translate-y-0.5 transition-all">
+                  <CountUp value={s.value} />
                 </dd>
               </div>
             ))}
@@ -199,6 +211,8 @@ const Page1 = ({ onNavigate }) => {
 
 Page1.propTypes = {
   onNavigate: PropTypes.func,
+  webMode: PropTypes.bool,
+  onToggleWeb: PropTypes.func,
 };
 
 export default Page1;

@@ -29,7 +29,7 @@ const Left = ({ onNavigate }) => {
         rel="noopener noreferrer"
         className="Resume hidden sm:block text-xs font-semibold tracking-[0.3em] uppercase text-current hover:text-blue-300 dark:hover:text-blue-700 transition-colors [writing-mode:vertical-rl] rotate-180"
       >
-        Résumé ↗
+        Resume
       </motion.a>
     </div>
   );

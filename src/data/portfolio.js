@@ -10,9 +10,9 @@ export const profile = {
   resume: "/Jay_Resume.pdf",
   roles: [
     "Full Stack Engineer",
-    "API & SDK Integrations",
-    "Test Automation · Playwright",
     "React & Node.js Developer",
+    "Next.js & TypeScript",
+    "API & Integrations",
   ],
   socials: {
     github: "https://github.com/jaybhuptani10",
@@ -71,7 +71,6 @@ export const skillGroups = [
       "Root Cause Analysis",
       "Technical Documentation",
       "Postman",
-      "IP Whitelisting",
     ],
   },
 ];
@@ -85,14 +84,12 @@ export const experiences = [
     duration: "Mar 2026 – Present",
     current: true,
     highlights: [
-      "Resolve API and SDK integration issues for enterprise clients on web and mobile, tracing authentication flows, request/response errors and configuration problems to root cause.",
-      "Lead client escalations through to production go-live, coordinating engineering, product and client stakeholders on environments, API configuration, IP whitelisting and deployments.",
       "Built an internal documentation portal (Next.js, TypeScript, Fastify, PostgreSQL, MDX) hosting docs for 5+ products, used by 50+ clients, with admin-managed sign-in and live draft preview.",
-      "Architected a multi-step approval workflow for doc changes with escalation to senior approvers, change requests, email notifications and an audit trail.",
-      "Prevented double publishing with database locks on concurrent approvals, and hardened sign-in with per-user rate limits and scrubbing of sensitive codes from server logs.",
+      "Debug API and SDK integrations for enterprise clients on web and mobile, tracing authentication flows, request/response errors and configuration problems to root cause.",
+      "Lead client escalations through to production go-live, coordinating engineering, product and client stakeholders on environments, API configuration and deployments.",
       "Deliver technical walkthroughs to clients on how integrations work and what the network setup involves, backed by onboarding docs for APIs and SDKs.",
     ],
-    tags: ["REST", "SDKs", "Next.js", "TypeScript", "Fastify", "PostgreSQL"],
+    tags: ["Next.js", "TypeScript", "Fastify", "PostgreSQL", "REST", "SDKs"],
   },
   {
     role: "Full Stack Intern",
