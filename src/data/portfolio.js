@@ -176,12 +176,12 @@ export const publications = [
     role: "Co-author",
     title: "Privacy and security for IoMT systems",
     venue: "ASSIC 2026",
-    status: "Accepted · IEEE Xplore proceedings",
+    status: "Published in IEEE Xplore proceedings",
   },
   {
     role: "Co-author",
     title: "Privacy and security for IoMT systems",
     venue: "GSEACT 2026",
-    status: "Accepted",
+    status: "Published",
   },
 ];
