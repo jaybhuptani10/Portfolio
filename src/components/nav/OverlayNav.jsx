@@ -103,12 +103,19 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.3 }}
-      className="fixed inset-0 z-[100] bg-[#0F1624] text-white flex flex-col overflow-hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+      data-lenis-prevent
+      className="fixed inset-0 z-[100] bg-[#0F1624]/95 backdrop-blur-xl text-white flex flex-col overflow-hidden"
     >
       {/* Header / Close Button */}
       <div className="absolute top-6 right-6 z-50">
         <button
+          type="button"
           onClick={onClose}
+          aria-label="Close menu"
+          autoFocus
           className="p-3 rounded-full bg-white/5 hover:bg-white/10 transition-colors border border-white/10 group"
         >
           <X
@@ -131,10 +138,14 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
             {navItems.map((item, index) => (
               <motion.div key={index} variants={itemVariants}>
                 <button
+                  type="button"
                   onClick={() => handleNavigation(item.id)}
+                  onFocus={() => setHoveredIndex(index)}
+                  onBlur={() => setHoveredIndex(null)}
+                  aria-current={index === activeItemIndex ? "page" : undefined}
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  className="text-5xl md:text-7xl font-black uppercase tracking-tighter text-left relative group transition-all duration-300"
+                  className="bg-transparent p-0 text-5xl md:text-7xl font-black uppercase tracking-tighter text-left relative group transition-all duration-300 flex items-baseline gap-4"
                   style={{
                     WebkitTextStroke: "1px rgba(255, 255, 255, 0.3)",
                     color:
@@ -144,6 +155,12 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
                         : "transparent",
                   }}
                 >
+                  <span
+                    className="text-xs md:text-sm font-mono font-normal tracking-normal text-blue-400/70"
+                    style={{ WebkitTextStroke: "0" }}
+                  >
+                    0{index + 1}
+                  </span>
                   <span className="relative z-10 transition-colors duration-300">
                     {item.title}
                   </span>
@@ -199,6 +216,7 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
           >
             <a
               href="https://github.com/jaybhuptani10"
+              aria-label="GitHub"
               target="_blank"
               rel="noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -207,6 +225,7 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
             </a>
             <a
               href="https://www.linkedin.com/in/jay-bhuptani-566343194/"
+              aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -215,6 +234,7 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
             </a>
             <a
               href="https://x.com/BhuptaniJay"
+              aria-label="X / Twitter"
               target="_blank"
               rel="noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -223,6 +243,7 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
             </a>
             <a
               href="https://www.instagram.com/jaybhuptani_10"
+              aria-label="Instagram"
               target="_blank"
               rel="noreferrer"
               className="text-gray-400 hover:text-white transition-colors"
@@ -238,6 +259,7 @@ const OverlayNav = ({ onClose, onNavigate, onNavItemClick, activePage }) => {
 
 OverlayNav.propTypes = {
   onClose: PropTypes.func.isRequired,
+  onNavigate: PropTypes.func,
   onNavItemClick: PropTypes.func,
   activePage: PropTypes.string,
 };

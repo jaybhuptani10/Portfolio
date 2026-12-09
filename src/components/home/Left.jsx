@@ -1,59 +1,42 @@
 import "./home.css";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { Home as HomeIcon } from "lucide-react";
+import PropTypes from "prop-types";
+import { profile } from "../../data/portfolio";
 
-const Left = () => {
-  const navigate = useNavigate();
-  const variants = {
-    hidden: { opacity: 0, x: -100 },
-    visible: { opacity: 1, x: 0 },
-  };
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    navigate("/", { state: { index: 0 } });
-  };
-
+const Left = ({ onNavigate }) => {
   return (
-    <div className="flex left sm:py-10 flex-col dark:bg-[#F1DEDC] sm:dark:bg-[#F1DEDC] dark:text-white items-center justify-between sm:justify-between fixed text-black">
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        fill="none"
-        viewBox="0 0 24 24"
-        strokeWidth={1.5}
-        stroke="currentColor"
-        className="w-7 h-7  mt-6 sm:mt-0 cursor-pointer dark:text-black "
-        onClick={scrollToTop}
+    <div className="flex left sm:py-10 flex-col items-center justify-between fixed text-gray-400 dark:text-gray-800">
+      <button
+        type="button"
+        aria-label="Back to top"
+        onClick={() => (onNavigate ? onNavigate("page1") : window.scrollTo({ top: 0, behavior: "smooth" }))}
+        className="mt-4 sm:mt-0 p-2 rounded-full bg-[#0a192f]/60 sm:bg-transparent dark:bg-transparent backdrop-blur sm:backdrop-blur-none text-gray-200 sm:text-current hover:text-white dark:hover:text-black hover:bg-white/5 dark:hover:bg-black/5 transition-colors"
       >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
-        />
-      </svg>
-      <div className="text flex flex-col gap-2">
-        <h2 className="Left-h1 dark:text-black">Bhuptani</h2>
-        <h2 className="Left-h1 dark:text-black">Jay</h2>
-      </div>
+        <HomeIcon size={24} className="text-current" />
+      </button>
 
-      <motion.h2
-        variants={variants}
-        initial="hidden"
-        animate="visible"
-        transition={{ ease: "easeOut", duration: 2, delay: 0.5 }}
-        className="cursor-pointer mb-5 sm:mb-0 hidden sm:block"
+      <span className="hidden sm:block select-none text-sm font-medium tracking-[0.35em] uppercase text-current [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
+        Jay Bhuptani
+      </span>
+
+      <motion.a
+        initial={{ opacity: 0, x: -40 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ ease: "easeOut", duration: 1.2, delay: 0.5 }}
+        href={profile.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="Resume hidden sm:block text-xs font-semibold tracking-[0.3em] uppercase text-current hover:text-blue-300 dark:hover:text-blue-700 transition-colors [writing-mode:vertical-rl] rotate-180"
       >
-        <a
-          className="Resume dark:text-black"
-          href="/Jay_Resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          RESUME
-        </a>
-      </motion.h2>
+        Résumé ↗
+      </motion.a>
     </div>
   );
+};
+
+Left.propTypes = {
+  onNavigate: PropTypes.func,
 };
 
 export default Left;

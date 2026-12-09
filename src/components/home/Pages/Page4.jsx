@@ -1,201 +1,156 @@
-import React from "react";
+import PropTypes from "prop-types";
+import { Briefcase, MapPin } from "lucide-react";
 import { RevealOnScroll } from "../../utils/Reveal";
+import { SectionHeader } from "../../utils/SectionHeader";
+import { experiences, earlierExperience } from "../../../data/portfolio";
+
+// Wrap numeric impact figures (10+, 99%, 200,000+, 30% ...) in an accent colour.
+const METRIC = /(\d[\d,.]*\+?%?)/g;
+const Highlight = ({ text }) => {
+  const parts = text.split(METRIC);
+  return (
+    <>
+      {parts.map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="font-semibold text-blue-300 dark:text-blue-700">
+            {part}
+          </span>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+};
+Highlight.propTypes = { text: PropTypes.string.isRequired };
 
 const Page4 = () => {
-  const experiences = [
-    {
-      role: "FULL STACK INTERN",
-      company: "Adiance Technologies",
-      duration: "Dec 2025 – Present",
-      type: "Internship",
-      achievements: [
-        "Developed a high-conversion landing platform featuring adaptive responsive layouts, consistently capturing 10+ organic business leads daily.",
-        "Orchestrated a comprehensive testing suite for camera hardware APIs, ensuring 99% stability for real-time video streaming modules.",
-        "Overhauled backend API response cycles, achieving a 30% increase in deployment velocity and significantly reducing system latency.",
-      ],
-      gradient: "from-indigo-500 to-cyan-600",
-    },
-    {
-      role: "SPACE RESEARCH INTERN",
-      company: "Space Applications Centre - ISRO",
-      duration: "June 2024 - August 2024",
-      type: "Internship",
-      achievements: [
-        "Joined India's premier space research organization for a 10-week intensive internship program",
-        "Gaining hands-on experience in space applications and satellite data processing",
-        "Working with cutting-edge space technology and research methodologies",
-        "Collaborating with experts in the field of space science and applications",
-      ],
-      gradient: "from-orange-500 to-red-600",
-    },
-    {
-      role: "FULL STACK DEVELOPER INTERN",
-      company: "DataVidwan",
-      duration: "March 2024 - June 2024",
-      type: "Internship",
-      achievements: [
-        "Developed and deployed 2 live scalable web applications using MERN Stack (MongoDB, Express.js, React.js, Node.js)",
-        "Built intuitive and efficient admin dashboards for seamless backend management",
-        "Worked hands-on with AWS services for deployment, data handling, and performance optimization",
-        "Collaborated with talented team following agile practices throughout the development cycle",
-      ],
-      gradient: "from-blue-500 to-purple-600",
-    },
-
-    {
-      role: "DATA SCIENCE INTERN",
-      company: "Upskill Campus",
-      duration: "April 2024 - June 2024",
-      type: "Internship",
-      achievements: [
-        "Developed and implemented data analysis pipelines using pandas and scikit-learn to extract insights from large datasets",
-        "Led a group project focused on forecasting traffic patterns for smart city development",
-        "Built machine learning models to predict traffic flow, improving traffic management systems",
-        "Applied statistical analysis and data visualization techniques for comprehensive reporting",
-      ],
-      gradient: "from-green-500 to-teal-600",
-    },
-    {
-      role: "FRONT-END DEVELOPER",
-      company: "Divine Connection",
-      duration: "Feb 2024 - April 2024",
-      type: "Contract",
-      achievements: [
-        "Developed interactive and visually appealing user interfaces using React and Framer Motion",
-        "Collaborated with team members to integrate front-end components seamlessly with back-end functionalities",
-        "Adapted to new technologies and frameworks to meet project requirements and improve development efficiency",
-        "Implemented responsive design principles ensuring optimal user experience across devices",
-      ],
-      gradient: "from-purple-500 to-pink-600",
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-gradient-to-br ">
-      <div className="container mx-auto py-16 px-4 sm:px-6 md:px-8 lg:px-12">
-        {/* Header section */}
-        <div className="text-center mb-20">
-          <RevealOnScroll>
-            <div className="inline-block">
-              <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-teal-600 bg-clip-text text-transparent mb-6">
-                Experience
-              </h1>
-              <div className="h-1 w-32 bg-gradient-to-r from-blue-600 to-purple-600 mx-auto rounded-full"></div>
-            </div>
-          </RevealOnScroll>
-          <RevealOnScroll delay={0.2}>
-            <p className="text-lg sm:text-xl md:text-2xl text-gray-300 dark:text-gray-900 mt-8 max-w-4xl mx-auto leading-relaxed">
-              As a passionate developer, I continuously explore diverse
-              frameworks, languages, and technologies to sharpen my craft and
-              deliver impactful digital experiences.
-            </p>
-          </RevealOnScroll>
-        </div>
+    <section className="min-h-screen py-24">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader
+          index="03"
+          eyebrow="Experience"
+          title="Where I've worked"
+          subtitle="From satellite data at ISRO to enterprise API integrations: building, shipping and supporting software that people rely on."
+        />
 
-        {/* Experience Timeline */}
-        <div className="relative">
-          {/* Timeline line */}
-          <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-blue-500 via-purple-500 to-teal-500 rounded-full"></div>
+        <ol className="relative">
+          {/* Timeline rail */}
+          <div
+            aria-hidden
+            className="absolute left-[11px] md:left-[180px] top-2 bottom-2 w-px bg-gradient-to-b from-blue-500/60 via-purple-500/40 to-transparent"
+          />
 
           {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className={`relative mb-20 ${
-                index % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              } flex flex-col md:flex md:items-center`}
-            >
-              {/* Timeline dot */}
-              <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-gray-800 dark:bg-white border-4 border-purple-500 rounded-full z-10 shadow-lg"></div>
+            <li key={exp.company} className="relative pl-10 md:pl-0 mb-10 last:mb-0">
+              <RevealOnScroll delay={index * 0.05}>
+                <div className="md:grid md:grid-cols-[180px_1fr] md:gap-10">
+                  {/* Date column (desktop) */}
+                  <div className="hidden md:block pt-6 pr-6 text-right">
+                    <p className="text-sm font-mono text-gray-400 dark:text-gray-600 whitespace-nowrap">
+                      {exp.duration}
+                    </p>
+                  </div>
 
-              {/* Content */}
-              <div
-                className={`w-full md:w-5/12 ${
-                  index % 2 === 0 ? "md:pr-12" : "md:pl-12"
-                }`}
-              >
-                <RevealOnScroll delay={index * 0.1}>
-                  <div className="group relative">
-                    {/* Card */}
-                    <div className="bg-gray-800 dark:bg-white rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-500 overflow-hidden border border-gray-700 dark:border-gray-200 hover:border-transparent hover:scale-[1.02]">
-                      {/* Gradient header */}
-                      <div
-                        className={`h-2 bg-gradient-to-r ${exp.gradient}`}
-                      ></div>
+                  {/* Dot */}
+                  <span
+                    aria-hidden
+                    className={`absolute left-[5px] md:left-[174px] top-7 w-[13px] h-[13px] rounded-full border-2 ${
+                      exp.current
+                        ? "bg-emerald-400 border-emerald-200 shadow-[0_0_12px_rgba(52,211,153,0.8)]"
+                        : "bg-[#0a192f] dark:bg-[#F1DEDC] border-blue-400"
+                    }`}
+                  />
 
-                      <div className="p-8">
-                        {/* Role badge */}
-                        <div className="flex items-center justify-between mb-4">
-                          <span
-                            className={`px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r ${exp.gradient} shadow-lg`}
-                          >
-                            {exp.type}
-                          </span>
-                          <div className="text-sm text-gray-400 dark:text-gray-600 font-medium">
-                            {exp.duration}
-                          </div>
-                        </div>
-
-                        {/* Title */}
-                        <h3 className="text-xl sm:text-2xl font-bold text-white dark:text-gray-900 mb-2">
-                          {exp.role}
-                        </h3>
-
-                        {/* Company */}
-                        <h4
-                          className={`text-lg font-semibold bg-gradient-to-r ${exp.gradient} bg-clip-text text-transparent mb-6`}
-                        >
-                          {exp.company}
-                        </h4>
-
-                        {/* Achievements */}
-                        <div className="space-y-3">
-                          {exp.achievements.map((achievement, achIndex) => (
-                            <div
-                              key={achIndex}
-                              className="flex items-start gap-3"
-                            >
-                              <div
-                                className={`w-2 h-2 rounded-full bg-gradient-to-r ${exp.gradient} mt-2 flex-shrink-0`}
-                              ></div>
-                              <p className="text-gray-300 dark:text-gray-900 leading-relaxed">
-                                {achievement}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
+                  {/* Card */}
+                  <article className="group rounded-2xl p-6 md:p-7 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-blue-400/30 dark:hover:border-blue-600/30 transition-colors">
+                    <div className="flex flex-wrap items-start justify-between gap-3 mb-1">
+                      <h3 className="text-xl md:text-2xl font-bold text-white dark:text-gray-900">
+                        {exp.role}
+                      </h3>
+                      {exp.current && (
+                        <span className="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-400/10 text-emerald-300 dark:text-emerald-700 border border-emerald-400/20">
+                          Current
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-base font-semibold text-blue-300 dark:text-blue-700">
+                      {exp.company}
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 mb-5 text-sm text-gray-400 dark:text-gray-600">
+                      <span className="md:hidden font-mono">{exp.duration}</span>
+                      {exp.focus && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <Briefcase size={14} className="text-current" /> {exp.focus}
+                        </span>
+                      )}
+                      {exp.location && (
+                        <span className="inline-flex items-center gap-1.5">
+                          <MapPin size={14} className="text-current" /> {exp.location}
+                        </span>
+                      )}
                     </div>
 
-                    {/* Decorative elements */}
-                    <div
-                      className={`absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-r ${exp.gradient} rounded-full opacity-10 group-hover:opacity-20 transition-opacity duration-500`}
-                    ></div>
-                    <div
-                      className={`absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-r ${exp.gradient} rounded-full opacity-10 group-hover:opacity-20 transition-opacity duration-500`}
-                    ></div>
-                  </div>
-                </RevealOnScroll>
-              </div>
+                    <ul className="space-y-3">
+                      {exp.highlights.map((h) => (
+                        <li key={h} className="flex gap-3 text-gray-300 dark:text-gray-800 leading-relaxed">
+                          <span className="mt-2.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0" />
+                          <span>
+                            <Highlight text={h} />
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
 
-              {/* Spacer for the other side */}
-              <div className="hidden md:block w-5/12"></div>
-            </div>
+                    {exp.tags?.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-5">
+                        {exp.tags.map((t) => (
+                          <span
+                            key={t}
+                            className="text-xs font-medium px-2.5 py-1 rounded-md bg-white/5 dark:bg-gray-900/5 border border-white/10 dark:border-gray-900/10 text-gray-300 dark:text-gray-700"
+                          >
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </article>
+                </div>
+              </RevealOnScroll>
+            </li>
           ))}
-        </div>
+        </ol>
 
-        {/* Call to action */}
-        {/* <div className="text-center mt-20">
-          <div className="inline-block p-8 bg-gradient-to-r from-blue-500 via-purple-500 to-teal-500 rounded-3xl shadow-2xl">
-            <h3 className="text-2xl sm:text-3xl font-bold text-white mb-4">
-              Ready for New Challenges
-            </h3>
-            <p className="text-blue-100 text-lg">
-              Looking forward to many more learning opportunities ahead! 🚀
-            </p>
-          </div>
-        </div> */}
+        {/* Earlier roles */}
+        {earlierExperience.length > 0 && (
+          <RevealOnScroll delay={0.1}>
+            <div className="mt-16 md:ml-[220px]">
+              <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-600 uppercase tracking-[0.2em] mb-4">
+                Earlier
+              </h3>
+              <div className="grid sm:grid-cols-2 gap-4">
+                {earlierExperience.map((e) => (
+                  <div
+                    key={e.company}
+                    className="rounded-xl p-5 border border-white/10 dark:border-gray-900/10 bg-white/[0.03] dark:bg-white/50"
+                  >
+                    <p className="font-semibold text-white dark:text-gray-900">{e.role}</p>
+                    <p className="text-sm text-blue-300 dark:text-blue-700">{e.company}</p>
+                    <p className="text-xs font-mono text-gray-500 dark:text-gray-600 mt-1 mb-3">
+                      {e.duration}
+                    </p>
+                    <p className="text-sm text-gray-400 dark:text-gray-700 leading-relaxed">
+                      {e.summary}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </RevealOnScroll>
+        )}
       </div>
-    </div>
+    </section>
   );
 };
 

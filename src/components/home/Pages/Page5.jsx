@@ -1,117 +1,136 @@
-import "../home.css";
 import Card from "./Card";
-import cinevault from "./Images/cinevault.png";
+import cinevault from "./Images/cinevault.jpg";
 import elderly from "./Images/Elderly.png";
 import uptodate from "./Images/uptodate.png";
-import IMG2 from "./Images/Eco Eats.png";
-import IMG3 from "./Images/KuNotespedia.png";
-import IMG4 from "./Images/Jawaan.png";
-import IMG5 from "./Images/Pass.png";
+import ecoEats from "./Images/Eco Eats.png";
+import kuNotespedia from "./Images/KuNotespedia.jpg";
+import jawaan from "./Images/Jawaan.png";
+import securePass from "./Images/Pass.png";
 import duotrack from "./Images/duotrack.png";
-import { RevealOnScroll } from "../../utils/Reveal"; // Adjust path if necessary
+import { RevealOnScroll } from "../../utils/Reveal";
+import { SectionHeader } from "../../utils/SectionHeader";
+import { profile } from "../../../data/portfolio";
+import { Github } from "lucide-react";
+
+const featured = [
+  {
+    Title: "DuoTrack",
+    tagline: "AI-powered productivity for long-distance couples",
+    Img: duotrack,
+    Stack: "MERN, Socket.io, Gemini AI, Playwright",
+    highlights: [
+      "Real-time tracking over Socket.io with Gemini-powered insights for long-distance couples; 5 active pairs.",
+      "Selenium and Playwright end-to-end tests run in GitHub Actions on every push.",
+    ],
+    link: "https://duotrack.vercel.app",
+  },
+  {
+    Title: "EarlyAid",
+    tagline: "Elderly health monitoring system",
+    badge: "Rank 1 of 700+ teams",
+    Img: elderly,
+    Stack: "MERN, Python, ESP32, IoT",
+    highlights: [
+      "ESP32 monitors pulse, SpO2 and body temperature, streams live readings to a MERN dashboard and sends automated alerts.",
+      "1st of 700+ teams at Code Unnati 3.0 plus a ₹50,000 Govt. of Gujarat grant; ML fall detection cut emergency response time by 30%.",
+    ],
+    link: "https://earlyaidd.vercel.app/",
+  },
+  {
+    Title: "CineVault",
+    tagline: "Social movie platform",
+    Img: cinevault,
+    Stack: "MongoDB, Express, React, Node.js",
+    highlights: [
+      "Recommendation engine and real-time messaging for tracking and discussing 1,000+ movie titles, with custom watch-lists.",
+      "Selenium and Playwright end-to-end tests for sign-in, search and watch-list flows.",
+    ],
+    link: "https://cine-vaultt.vercel.app/",
+  },
+  {
+    Title: "UptoDate",
+    tagline: "Semantic matchmaking dating app",
+    badge: "IEEE Published",
+    Img: uptodate,
+    Stack: "React Native, ML, AWS",
+    highlights: [
+      "Matches users by compatibility using NLP semantic embeddings of their profiles.",
+      "First-author paper at ICCCNT 2025 (IEEE), validated across 20+ colleges; ML models refined on 20,000+ profiles.",
+    ],
+    link: "https://upto-date.vercel.app/",
+  },
+];
+
+const more = [
+  {
+    Title: "Eco Eats",
+    Img: ecoEats,
+    Stack: "MERN",
+    link: "https://eco-eats-delta.vercel.app",
+  },
+  {
+    Title: "KuNotespedia",
+    Img: kuNotespedia,
+    Stack: "HTML, CSS, JS, Bootstrap",
+    link: "https://jaybhuptani10.github.io/KuNotespedia/index.html",
+  },
+  {
+    Title: "Jawaan – Army HR Platform",
+    Img: jawaan,
+    Stack: "HTML, CSS, JS, Firebase",
+    link: "https://jaybhuptani10.github.io/jawan/user.auth.html",
+  },
+  {
+    Title: "SecurePass Generator",
+    Img: securePass,
+    Stack: "React",
+    link: "https://pass-generator-eight.vercel.app",
+  },
+];
 
 const Page5 = () => {
-  const data = [
-    {
-      Title: "DuoTrack – AI-Powered Productivity",
-      Img: duotrack,
-      Stack: "MERN, Socket.io, Gemini AI",
-      Description:
-        "Integrated Gemini AI to provide personalized productivity insights and behavioral analysis for long-distance couples, currently supporting 10+ active pairs. Constructed a multi-modular tracking system with real-time synchronization via Socket.io.",
-      link: "https://duotrack.vercel.app",
-    },
-    {
-      Title: "EarlyAid - Elderly Health Monitoring System",
-      Img: elderly,
-      Stack: "MERN Stack, ML, Python, ESP-32",
-      Description:
-        "Developed a health monitoring system utilizing IoT sensors to collect vitals in real-time. The system employs machine learning algorithms to analyze the data and provide alerts for any abnormalities.",
-      link: "https://earlyaidd.vercel.app/",
-    },
-    {
-      Title: "CinemaVault",
-      Img: cinevault,
-      Stack: "MERN Stack",
-      Description:
-        "Developed a web application to efficiently manage and organize movies and TV shows, providing users with personalized recommendations and seamless content tracking.",
-      link: "https://cine-vaultt.vercel.app/",
-    },
-    {
-      Title: "UptoDate Dating App",
-      Img: uptodate,
-      Stack: "React Native, MERN Stack, ML, AWS",
-      Description:
-        "A dating application that utilizes machine learning algorithms to analyze user preferences and behavior. Built using React Native for cross-platform compatibility and employs AWS for backend services.",
-      link: "https://upto-date.vercel.app/",
-    },
-
-    {
-      Title: "Eco Eats - Waste Management",
-      Img: IMG2,
-      Stack: "MERN Stack",
-      Description:
-        "A web application focusing on efficient waste management. Features user management, waste tracking, reporting capabilities, and a mobile-friendly interface to support eco-friendly initiatives.",
-      link: "https://eco-eats-delta.vercel.app",
-    },
-    {
-      Title: "KuNotespedia",
-      Img: IMG3,
-      Stack: "HTML, CSS, JavaScript, Bootstrap",
-      Description:
-        "KuNotespedia is a comprehensive platform catering to college students' academic needs. It offers a systematic repository of notes covering diverse subjects, assignments, and lab exercises.",
-      link: "https://jaybhuptani10.github.io/KuNotespedia/index.html",
-    },
-    {
-      Title: "Jawaan (Army HR Platform)",
-      Img: IMG4,
-      Stack: "HTML, CSS, JS, FireBase",
-      Description:
-        "Jawaan serves as an exclusive Human Resource platform designed for Indian Army officers, streamlining personnel management and providing a secure environment for document uploads.",
-      link: "https://jaybhuptani10.github.io/jawan/user.auth.html",
-    },
-    {
-      Title: "SecurePass Generator",
-      Img: IMG5,
-      Stack: "React",
-      Description:
-        "SecurePass is a powerful and user-friendly password generator application built using React. Designed to help users create strong, unique passwords that enhance online security.",
-      link: "https://pass-generator-eight.vercel.app",
-    },
-  ];
-
   return (
-    <div className="w-full py-10 px-4 sm:px-6 lg:px-8 relative z-10">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-5%] w-96 h-96 rounded-full blur-[100px]" />
-        <div className="absolute bottom-[-10%] left-[-5%] w-96 h-96 rounded-full blur-[100px]" />
-      </div>
+    <section className="w-full py-24 px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10">
+        <SectionHeader
+          index="04"
+          eyebrow="Projects"
+          title="Selected work"
+          subtitle="Products I've designed, built and shipped: AI features, real-time apps, IoT and published research."
+        />
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <RevealOnScroll>
-            <h2 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent mb-6">
-              Featured Projects
-            </h2>
-            <div className="h-1 w-24 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mb-6" />
-          </RevealOnScroll>
-          <RevealOnScroll delay={0.2}>
-            <p className="text-gray-400 dark:text-gray-900 text-lg max-w-2xl mx-auto">
-              A showcase of my recent work, ranging from AI-powered applications
-              to thoughtful design solutions.
-            </p>
-          </RevealOnScroll>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-10">
-          {data.map((project, index) => (
-            <RevealOnScroll key={index} delay={index * 0.1}>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+          {featured.map((project, index) => (
+            <RevealOnScroll key={project.Title} delay={(index % 2) * 0.1} className="h-full">
               <Card project={project} />
             </RevealOnScroll>
           ))}
         </div>
+
+        <RevealOnScroll delay={0.1}>
+          <div className="mt-16">
+            <div className="flex items-center justify-between mb-5">
+              <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-600 uppercase tracking-[0.2em]">
+                More projects
+              </h3>
+              <a
+                href={profile.socials.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-gray-300 dark:text-gray-700 hover:text-blue-300 dark:hover:text-blue-700 transition-colors"
+              >
+                <Github size={16} className="text-current" /> All on GitHub
+              </a>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {more.map((project) => (
+                <Card key={project.Title} project={project} compact />
+              ))}
+            </div>
+          </div>
+        </RevealOnScroll>
       </div>
-    </div>
+    </section>
   );
 };
 

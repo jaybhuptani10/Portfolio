@@ -47,7 +47,7 @@ const StarBackground = () => {
 
   useEffect(() => {
     // Generate static twinkling stars positions
-    const newStars = Array.from({ length: 70 }, (_, i) => ({
+    const newStars = Array.from({ length: 60 }, (_, i) => ({
       id: i,
       x: Math.random() * 100, // %
       y: Math.random() * 100, // %
@@ -68,14 +68,14 @@ const StarBackground = () => {
   }, []);
 
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0 motion-reduce:hidden">
       {/* Gradient Overlay for depth */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#0a192f] via-transparent to-[#0a192f]/80 z-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a192f] via-transparent to-[#0a192f]/80 dark:from-[#F1DEDC] dark:to-[#F1DEDC]/80 z-0" />
 
       {stars.map((star) => (
         <motion.div
           key={star.id}
-          className="absolute bg-white rounded-full opacity-20"
+          className="absolute bg-white dark:bg-gray-700 rounded-full opacity-20"
           style={{
             left: `${star.x}%`,
             top: `${star.y}%`,

@@ -23,79 +23,73 @@ html.lenis {
   pointer-events: none;
 }
 
-*{
+* {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
-html{
+
+html {
   width: 100%;
   min-height: 100vh;
-}
-h2{
-  font-size: clamp(1.2rem, 1vw, 2rem);
-}
-.Heads{
-  z-index: 1001;
-  letter-spacing: -0.7vw;
-  font-size: clamp(1.6rem, 4vw, 5rem);
-  font-weight: 700;
-  font-family:'Courier New', Courier, monospace;
-}
-svg {
-  color: #BCAA99;
-}
-p
-{
-  z-index: 11;
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  color: #E5EAFA;
-  font-style: normal;
-  font-size: clamp(15px, 1vw, 1rem);
+  background-color: #0a192f;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.dark p {
-  color: #1a202b;
-}
-.text-header{
- 
-  font-family: "Sedan SC", serif;
-  font-weight: 400;
-  font-style: normal;
-  color: #000;
+body {
+  font-family: "Inter", "Montserrat", system-ui, sans-serif;
+  color: #e5eafa;
 }
 
-h1{
-  color: #E5EAFA;
+h1,
+h2,
+h3 {
+  font-family: "Montserrat", "Inter", system-ui, sans-serif;
 }
 
-.dark h1 {
-  color: #1a202b;
-}
-H2{
-  color: #BCAA99;
+p {
+  font-family: "Inter", "Montserrat", system-ui, sans-serif;
 }
 
-.dark H2 {
-  color: #1a202b;
-}
-button{
-  font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
-  font-style: normal;
-  font-weight: 700;
-  font-size: clamp(1rem, 1.3vw, 1.5rem);
-  color: #E5EAFA;
-  background-color: #000000;
-  border: none;
-  border-radius: 20px;
-  padding: 0.5rem 1rem;
+button {
+  font-family: inherit;
   cursor: pointer;
-  transition: all 0.3s ease;
 }
 
-.dark button {
-  color: #ffffff;
-  background-color: #1a202b;
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #fff;
+}
+
+/* Visible keyboard focus everywhere, invisible for mouse users */
+:focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Thin themed scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a192f;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#3b82f6, #8b5cf6);
+  border-radius: 10px;
+  border: 2px solid #0a192f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

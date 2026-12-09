@@ -1,87 +1,64 @@
-import { RevealOnScroll, Reveal } from "../../utils/Reveal"; // Adjust path if necessary
-import { motion } from "framer-motion"; // Still needed for hover effects on spans
+import { motion } from "framer-motion";
+import { Code2, LayoutTemplate, Server, Database, FlaskConical, Plug } from "lucide-react";
+import { RevealOnScroll } from "../../utils/Reveal";
+import { SectionHeader } from "../../utils/SectionHeader";
+import { skillGroups } from "../../../data/portfolio";
+
+const groupMeta = {
+  languages: { Icon: Code2, accent: "from-blue-500 to-cyan-400", text: "text-blue-300 dark:text-blue-700" },
+  frontend: { Icon: LayoutTemplate, accent: "from-purple-500 to-pink-400", text: "text-purple-300 dark:text-purple-700" },
+  backend: { Icon: Server, accent: "from-emerald-500 to-teal-400", text: "text-emerald-300 dark:text-emerald-700" },
+  databases: { Icon: Database, accent: "from-amber-500 to-orange-400", text: "text-amber-300 dark:text-amber-700" },
+  testing: { Icon: FlaskConical, accent: "from-sky-500 to-indigo-400", text: "text-sky-300 dark:text-sky-700" },
+  integration: { Icon: Plug, accent: "from-pink-500 to-rose-400", text: "text-pink-300 dark:text-pink-700" },
+};
 
 export default function SkillsSection() {
-  const skills = [
-    { name: "JavaScript", category: "languages" },
-    { name: "Python", category: "languages" },
-    { name: "Bash", category: "languages" },
-    { name: "Java", category: "languages" },
-    { name: "C", category: "languages" },
-    { name: "ReactJs", category: "frameworks" },
-    { name: "NodeJs", category: "frameworks" },
-    { name: "NextJs", category: "frameworks" },
-    { name: "Redux", category: "frameworks" },
-    { name: "Express", category: "frameworks" },
-    { name: "React Native", category: "frameworks" },
-    { name: "Tailwind CSS", category: "frameworks" },
-    { name: "MongoDb", category: "databases" },
-    { name: "MySQL", category: "databases" },
-    { name: "PostgreSQL", category: "databases" },
-    { name: "Linux", category: "platforms" },
-    { name: "Web", category: "platforms" },
-    { name: "Figma", category: "platforms" },
-    { name: "Git", category: "platforms" },
-    { name: "GitHub", category: "platforms" },
-    { name: "AWS", category: "platforms" },
-    { name: "Firebase", category: "platforms" },
-    { name: "Vercel", category: "platforms" },
-    { name: "Postman", category: "platforms" },
-  ];
-
-  const categories = {
-    languages: skills.filter((s) => s.category === "languages"),
-    frameworks: skills.filter((s) => s.category === "frameworks"),
-    databases: skills.filter((s) => s.category === "databases"),
-    platforms: skills.filter((s) => s.category === "platforms"),
-  };
-
-  const categoryTitles = {
-    languages: "Languages",
-    frameworks: "Frameworks & Libraries",
-    databases: "Databases",
-    platforms: "Tools & Platforms",
-  };
-
   return (
-    <section className="py-20 min-h-screen flex flex-col justify-center">
-      <div className="max-w-7xl mx-auto px-4 w-full">
-        <div className="text-center mb-16">
-          <RevealOnScroll>
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400 dark:from-blue-600 dark:to-purple-800">
-              Technical Proficiency
-            </h2>
-          </RevealOnScroll>
-          <RevealOnScroll delay={0.2}>
-            <p className="text-gray-300 dark:text-gray-900 text-lg max-w-2xl mx-auto">
-              A comprehensive overview of the technologies and tools I utilize
-              to build scalable and efficient solutions.
-            </p>
-          </RevealOnScroll>
-        </div>
+    <section className="py-24 min-h-screen flex flex-col justify-center">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <SectionHeader
+          index="02"
+          eyebrow="Skills"
+          title="Technical toolkit"
+          subtitle="The languages, frameworks, test tooling and platforms I use to ship, test and support production systems."
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-          {Object.entries(categories).map(([key, categorySkills], index) => (
-            <Reveal key={key} delay={index * 0.2}>
-              <div className="bg-[#1A202B]/80 dark:bg-white/80 backdrop-blur-sm border border-gray-700 dark:border-gray-200 rounded-2xl p-8 hover:shadow-2xl transition-shadow duration-300 h-full">
-                <h3 className="text-2xl font-bold mb-6 capitalize text-white dark:text-gray-800 flex items-center gap-3">
-                  <span className="w-2 h-8 bg-blue-500 rounded-full"></span>
-                  {categoryTitles[key]}
-                </h3>
-                <div className="flex flex-wrap gap-3">
-                  {categorySkills.map((skill) => (
-                    <motion.span
-                      key={skill.name}
-                      whileHover={{ scale: 1.05 }}
-                      className="px-4 py-2 rounded-lg bg-gray-800/50 dark:bg-gray-100 border border-gray-700 dark:border-gray-300 text-gray-200 dark:text-gray-900 font-medium hover:bg-blue-900/20 dark:hover:bg-blue-50 hover:border-blue-700 dark:hover:border-blue-200 transition-colors cursor-default"
-                    >
-                      {skill.name}
-                    </motion.span>
-                  ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {skillGroups.map((group, i) => {
+            const { Icon, accent, text } = groupMeta[group.key] ?? groupMeta.languages;
+            return (
+              <RevealOnScroll key={group.key} delay={i * 0.08} className="h-full">
+                <div className="group relative h-full rounded-2xl p-6 border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-sm hover:border-white/20 dark:hover:border-gray-900/20 hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+                  <div
+                    className={`absolute inset-x-0 top-0 h-px bg-gradient-to-r ${accent} opacity-60 group-hover:opacity-100 transition-opacity`}
+                  />
+                  <div className="flex items-center gap-3 mb-5">
+                    <span className={`p-2 rounded-xl bg-white/5 dark:bg-gray-900/5 ${text}`}>
+                      <Icon size={20} className="text-current" />
+                    </span>
+                    <h3 className="text-lg font-bold text-white dark:text-gray-900">
+                      {group.title}
+                    </h3>
+                    <span className="ml-auto text-xs font-mono text-gray-500 dark:text-gray-600">
+                      {String(group.items.length).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((skill) => (
+                      <motion.li
+                        key={skill}
+                        whileHover={{ y: -2 }}
+                        className="px-3 py-1.5 rounded-lg text-sm font-medium bg-white/5 dark:bg-gray-900/5 border border-white/10 dark:border-gray-900/10 text-gray-200 dark:text-gray-800 hover:border-blue-400/50 dark:hover:border-blue-600/40 transition-colors cursor-default"
+                      >
+                        {skill}
+                      </motion.li>
+                    ))}
+                  </ul>
                 </div>
-              </div>
-            </Reveal>
-          ))}
+              </RevealOnScroll>
+            );
+          })}
         </div>
       </div>
     </section>

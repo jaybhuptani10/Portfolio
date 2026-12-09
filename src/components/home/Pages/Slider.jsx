@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import PropTypes from "prop-types";
 
 const Slider = ({ setLightMode }) => {
   const [theme, setTheme] = useState("light");
@@ -10,6 +11,11 @@ const Slider = ({ setLightMode }) => {
 
   return (
     <div
+      role="switch"
+      tabIndex={0}
+      aria-checked={theme === "dark"}
+      aria-label="Toggle light mode"
+      onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), changeTheme())}
       className="slider cursor-pointer"
       style={{ backgroundColor: theme === "light" ? "#3e3e3f" : "#F9DC5C" }}
       onClick={changeTheme}
@@ -41,6 +47,10 @@ const Slider = ({ setLightMode }) => {
       ></div>
     </div>
   );
+};
+
+Slider.propTypes = {
+  setLightMode: PropTypes.func.isRequired,
 };
 
 export default Slider;

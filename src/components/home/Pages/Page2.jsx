@@ -1,4 +1,3 @@
-import React from "react";
 import {
   GraduationCap,
   MapPin,
@@ -7,175 +6,188 @@ import {
   Gamepad2,
   Clapperboard,
   Brain,
+  Briefcase,
+  Globe2,
 } from "lucide-react";
-import { RevealOnScroll } from "../../utils/Reveal"; // Adjust path if necessary
+import PropTypes from "prop-types";
+import { RevealOnScroll } from "../../utils/Reveal";
+import { SectionHeader } from "../../utils/SectionHeader";
+import { profile, education, experiences } from "../../../data/portfolio";
+
+const interests = [
+  { label: "AI Research", Icon: Brain, tone: "blue" },
+  { label: "Gaming", Icon: Gamepad2, tone: "purple" },
+  { label: "Movies", Icon: Clapperboard, tone: "pink" },
+  { label: "IoT Tinkering", Icon: CircuitBoard, tone: "emerald" },
+];
+
+const toneClasses = {
+  blue: "bg-blue-500/10 text-blue-300 border-blue-500/20 dark:text-blue-800 dark:border-blue-300",
+  purple:
+    "bg-purple-500/10 text-purple-300 border-purple-500/20 dark:text-purple-800 dark:border-purple-300",
+  pink: "bg-pink-500/10 text-pink-300 border-pink-500/20 dark:text-pink-800 dark:border-pink-300",
+  emerald:
+    "bg-emerald-500/10 text-emerald-300 border-emerald-500/20 dark:text-emerald-800 dark:border-emerald-300",
+};
+
+const cardBase =
+  "rounded-3xl border border-white/10 dark:border-gray-900/10 bg-[#0F1624]/70 dark:bg-white/70 backdrop-blur-md shadow-xl";
+
+const Strong = ({ children }) => (
+  <strong className="font-semibold text-white dark:text-gray-900">{children}</strong>
+);
+
+Strong.propTypes = { children: PropTypes.node };
 
 const Page2 = () => {
+  const current = experiences.find((e) => e.current);
+
   return (
-    <div className="w-full min-h-screen py-20 bg-transparent flex justify-center items-center">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Main Biography Section - Spans 7 columns */}
+    <section className="w-full min-h-screen py-24 flex justify-center items-center">
+      <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <SectionHeader index="01" eyebrow="About" title="A bit about me" />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Bio */}
           <div className="lg:col-span-7">
-            <RevealOnScroll delay={0.2} className="h-full">
-              <div className="bg-[#0F1624]/60 dark:bg-white/80 backdrop-blur-md border border-gray-700/50 dark:border-gray-200 rounded-3xl p-8 hover:border-gray-600 dark:hover:border-blue-300 transition-all duration-300 shadow-2xl h-full">
-                <h2 className="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 dark:from-blue-600 dark:to-purple-600 bg-clip-text text-transparent mb-6">
-                  About Me
-                </h2>
-                <div className="space-y-4 text-gray-300 dark:text-gray-900 leading-relaxed text-lg">
+            <RevealOnScroll delay={0.1} className="h-full">
+              <div className={`${cardBase} p-8 md:p-10 h-full`}>
+                <div className="space-y-5 text-gray-300 dark:text-gray-800 leading-relaxed text-base md:text-lg">
                   <p>
-                    I am a{" "}
-                    <strong className="text-white dark:text-gray-900">
-                      Computer Science & Engineering undergraduate
-                    </strong>{" "}
-                    with a passion for building scalable digital solutions. My
-                    journey involves everything from full-stack web development
-                    to exploring the frontiers of{" "}
-                    <strong className="text-white dark:text-gray-900">
-                      Machine Learning
-                    </strong>{" "}
-                    and{" "}
-                    <strong className="text-white dark:text-gray-900">
-                      IoT
-                    </strong>
-                    .
+                    I&apos;m a <Strong>Full Stack Engineer</Strong> with a B.Tech in Computer
+                    Science & Engineering (2026). I build production web and mobile products with
+                    React, Node.js, Python and AWS, and I care most about{" "}
+                    <Strong>reliable backends</Strong> and a <Strong>clean developer experience</Strong>.
                   </p>
                   <p>
-                    Currently, I work as a{" "}
-                    <strong className="text-white dark:text-gray-900">
-                      Full Stack Developer
-                    </strong>{" "}
-                    at Adiance Technologies, where I architect high-performance
-                    platforms. Previously, I had the privilege of interning at{" "}
-                    <strong className="text-white dark:text-gray-900">
-                      ISRO
-                    </strong>
-                    , contributing to satellite data visualization tools that
-                    impact real-world analysis.
+                    Right now I work on <Strong>API & SDK integrations</Strong> at Eurusys in the UAE,
+                    tracing auth flows and request/response failures to root cause for enterprise
+                    clients, and I built the internal docs portal (Next.js, Fastify, PostgreSQL) that
+                    50+ clients now onboard with. Before that I built a
+                    WebGIS platform at <Strong>ISRO&apos;s Space Applications Centre</Strong> rendering
+                    200K+ geospatial points, and shipped enterprise MERN apps on AWS.
                   </p>
                   <p>
-                    Beyond code, I am a researcher—having published a paper on
-                    NLP-based matchmaking—and an active community leader. I
-                    believe in clean code, data-driven decisions, and the power
-                    of collaboration.
+                    I write <Strong>Selenium and Playwright</Strong> tests that run in GitHub
+                    Actions and Jenkins. Outside of product work I&apos;m the{" "}
+                    <Strong>first author of an IEEE paper</Strong> on NLP matchmaking, won Code
+                    Unnati 3.0 against 700+ teams with an IoT health monitor, and led workshops for
+                    300+ students as GeeksforGeeks Campus Mantri.
                   </p>
                 </div>
 
-                <div className="mt-8 pt-8 border-t border-gray-700/50 dark:border-gray-400">
-                  <h3 className="text-sm font-semibold text-gray-400 dark:text-gray-900 uppercase tracking-wider mb-4">
-                    Interests & Hobbies
+                <div className="mt-8 pt-8 border-t border-white/10 dark:border-gray-900/10">
+                  <h3 className="text-xs font-semibold text-gray-400 dark:text-gray-600 uppercase tracking-[0.2em] mb-4">
+                    Interests
                   </h3>
-                  <div className="flex flex-wrap gap-3">
-                    <span className="px-4 py-2 rounded-full bg-blue-500/10 text-blue-300 dark:text-blue-800 text-sm font-medium border border-blue-500/20 dark:border-blue-300 flex items-center gap-2">
-                      <Brain size={16} /> AI Research
-                    </span>
-                    <span className="px-4 py-2 rounded-full bg-purple-500/10 text-purple-300 dark:text-purple-800 text-sm font-medium border border-purple-500/20 dark:border-purple-300 flex items-center gap-2">
-                      <Gamepad2 size={16} /> Gaming
-                    </span>
-                    <span className="px-4 py-2 rounded-full bg-pink-500/10 text-pink-300 dark:text-pink-800 text-sm font-medium border border-pink-500/20 dark:border-pink-300 flex items-center gap-2">
-                      <Clapperboard size={16} /> Movies
-                    </span>
-                    <span className="px-4 py-2 rounded-full bg-green-500/10 text-green-300 dark:text-green-800 text-sm font-medium border border-green-500/20 dark:border-green-300 flex items-center gap-2">
-                      <CircuitBoard size={16} /> IoT Tinker
-                    </span>
-                  </div>
+                  <ul className="flex flex-wrap gap-3">
+                    {interests.map(({ label, Icon, tone }) => (
+                      <li
+                        key={label}
+                        className={`px-4 py-2 rounded-full text-sm font-medium border flex items-center gap-2 ${toneClasses[tone]}`}
+                      >
+                        <Icon size={16} className="text-current" /> {label}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             </RevealOnScroll>
           </div>
 
-          {/* Right Aside Section - Spans 5 columns */}
-          <div className="lg:col-span-5 space-y-6">
-            {/* Education Card */}
-            <RevealOnScroll delay={0.4}>
-              <div className="bg-[#1A202B] dark:bg-white rounded-3xl p-6 border-l-4 border-blue-500 shadow-xl dark:shadow-sm">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="p-2 bg-blue-500/20 rounded-lg text-blue-400 dark:text-blue-600">
-                    <GraduationCap size={24} />
+          {/* Side cards */}
+          <div className="lg:col-span-5 flex flex-col gap-6">
+            {current && (
+              <RevealOnScroll delay={0.2}>
+                <div className={`${cardBase} p-6 relative overflow-hidden`}>
+                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl" />
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="p-2 rounded-xl bg-emerald-500/15 text-emerald-300 dark:text-emerald-700">
+                      <Briefcase size={22} className="text-current" />
+                    </div>
+                    <span className="text-xs font-mono uppercase tracking-[0.2em] text-emerald-300 dark:text-emerald-700">
+                      Currently
+                    </span>
                   </div>
-                  <h3 className="text-xl font-bold text-white dark:text-gray-900">
-                    Education
-                  </h3>
-                </div>
-                <div>
-                  <h4 className="text-lg font-semibold text-gray-200 dark:text-gray-800">
-                    Bachelor of Technology
-                  </h4>
-                  <p className="text-gray-400 dark:text-gray-600">
-                    Computer Science & Engineering
+                  <p className="text-lg font-semibold text-white dark:text-gray-900">
+                    {current.role}
                   </p>
-                  <div className="flex justify-between items-center mt-2">
-                    <span className="text-blue-400 dark:text-blue-600 font-medium">
-                      Karnavati University
-                    </span>
-                    <span className="text-sm text-gray-500 bg-gray-800 dark:bg-gray-100 dark:text-gray-800 px-2 py-1 rounded">
-                      2022 - 2026
-                    </span>
-                  </div>
+                  <p className="text-sm text-gray-400 dark:text-gray-700 mt-1">
+                    {current.company} · {current.location}
+                  </p>
                 </div>
-              </div>
-            </RevealOnScroll>
+              </RevealOnScroll>
+            )}
 
-            {/* Contact Card */}
-            <RevealOnScroll delay={0.5}>
-              <div className="bg-[#1A202B] dark:bg-white rounded-3xl p-6 border-l-4 border-purple-500 shadow-xl dark:shadow-sm">
-                <h3 className="text-xl font-bold text-white dark:text-gray-900 mb-6">
-                  Contact Details
-                </h3>
-                <div className="space-y-4">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-gray-800 dark:bg-gray-100 flex items-center justify-center flex-shrink-0">
-                      <Mail
-                        size={18}
-                        className="text-purple-400 dark:text-purple-600"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 dark:text-gray-700">
-                        Email
-                      </p>
-                      <a
-                        href="mailto:jaybhuptani1054@gmail.com"
-                        className="text-sm md:text-base text-gray-200 dark:text-gray-800 hover:text-purple-400 dark:hover:text-purple-600 transition-colors"
-                      >
-                        jaybhuptani1054@gmail.com
-                      </a>
-                    </div>
+            <RevealOnScroll delay={0.3}>
+              <div className={`${cardBase} p-6`}>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-2 rounded-xl bg-blue-500/15 text-blue-300 dark:text-blue-700">
+                    <GraduationCap size={22} className="text-current" />
                   </div>
-
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 rounded-full bg-gray-800 dark:bg-gray-100 flex items-center justify-center flex-shrink-0">
-                      <MapPin
-                        size={18}
-                        className="text-purple-400 dark:text-purple-600"
-                      />
-                    </div>
-                    <div>
-                      <p className="text-xs text-gray-400 dark:text-gray-700">
-                        Location
-                      </p>
-                      <p className="text-sm md:text-base text-gray-200 dark:text-gray-900">
-                        Ahmedabad, Gujarat, India
-                      </p>
-                    </div>
-                  </div>
+                  <span className="text-xs font-mono uppercase tracking-[0.2em] text-blue-300 dark:text-blue-700">
+                    Education
+                  </span>
                 </div>
-              </div>
-            </RevealOnScroll>
-
-            {/* Quote / Stat Card (Optional filler for balance) */}
-            <RevealOnScroll delay={0.6}>
-              <div className="bg-gradient-to-br from-blue-900/40 to-purple-900/40 dark:from-blue-100 dark:to-purple-100 border border-white/10 dark:border-blue-200 rounded-3xl p-6 text-center shadow-lg dark:shadow-sm">
-                <p className="text-gray-300 dark:text-gray-900 italic font-semibold">
-                  "Innovating at the intersection of Hardware, Software, and
-                  Intelligence."
+                <p className="text-lg font-semibold text-white dark:text-gray-900">
+                  {education.degree}
                 </p>
+                <p className="text-sm text-gray-400 dark:text-gray-700 mt-1">{education.school}</p>
+                <div className="flex flex-wrap gap-2 mt-4">
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-white/5 dark:bg-gray-900/5 border border-white/10 dark:border-gray-900/10 text-gray-300 dark:text-gray-800">
+                    {education.years}
+                  </span>
+                  <span className="text-xs font-medium px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-300 dark:text-blue-800">
+                    CGPA {education.cgpa}
+                  </span>
+                </div>
+              </div>
+            </RevealOnScroll>
+
+            <RevealOnScroll delay={0.4}>
+              <div className={`${cardBase} p-6 space-y-4`}>
+                <a
+                  href={`mailto:${profile.email}`}
+                  className="flex items-center gap-4 group"
+                >
+                  <span className="w-10 h-10 rounded-full bg-white/5 dark:bg-gray-900/5 flex items-center justify-center flex-shrink-0">
+                    <Mail size={18} className="text-purple-300 dark:text-purple-700" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-xs text-gray-500 dark:text-gray-600">Email</span>
+                    <span className="block text-sm md:text-base text-gray-200 dark:text-gray-900 group-hover:text-purple-300 dark:group-hover:text-purple-700 transition-colors truncate">
+                      {profile.email}
+                    </span>
+                  </span>
+                </a>
+                <div className="flex items-center gap-4">
+                  <span className="w-10 h-10 rounded-full bg-white/5 dark:bg-gray-900/5 flex items-center justify-center flex-shrink-0">
+                    <MapPin size={18} className="text-purple-300 dark:text-purple-700" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-gray-500 dark:text-gray-600">Based in</span>
+                    <span className="block text-sm md:text-base text-gray-200 dark:text-gray-900">
+                      {profile.location}
+                    </span>
+                  </span>
+                </div>
+                <div className="flex items-center gap-4">
+                  <span className="w-10 h-10 rounded-full bg-white/5 dark:bg-gray-900/5 flex items-center justify-center flex-shrink-0">
+                    <Globe2 size={18} className="text-purple-300 dark:text-purple-700" />
+                  </span>
+                  <span>
+                    <span className="block text-xs text-gray-500 dark:text-gray-600">Availability</span>
+                    <span className="block text-sm md:text-base text-gray-200 dark:text-gray-900">
+                      {profile.availability}
+                    </span>
+                  </span>
+                </div>
               </div>
             </RevealOnScroll>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
