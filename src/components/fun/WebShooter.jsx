@@ -46,6 +46,7 @@ const WebShooter = ({ enabled, onToggle }) => {
     const rot = Math.random() * 360;
     setShots((s) => [...s.slice(-11), { id, x, y, size, rot, ox: window.innerWidth / 2, oy: window.innerHeight + 10 }]);
     setCount((c) => c + 1);
+    window.dispatchEvent(new CustomEvent("web:shot", { detail: { x, y } }));
     timers.current.push(setTimeout(() => setShots((s) => s.filter((w) => w.id !== id)), 2600));
   }, []);
 
@@ -87,7 +88,7 @@ const WebShooter = ({ enabled, onToggle }) => {
               y1={w.oy}
               x2={w.x}
               y2={w.y}
-              stroke="rgba(255,255,255,0.85)"
+              className="stroke-white/85 dark:stroke-indigo-700/80"
               strokeWidth="1.5"
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 1 }}
@@ -106,14 +107,14 @@ const WebShooter = ({ enabled, onToggle }) => {
               viewBox="0 0 100 100"
               width={w.size}
               height={w.size}
-              className="absolute drop-shadow-[0_0_6px_rgba(147,197,253,0.6)]"
+              className="absolute text-white dark:text-indigo-700 drop-shadow-[0_0_6px_rgba(147,197,253,0.6)] dark:drop-shadow-none"
               style={{ left: w.x - w.size / 2, top: w.y - w.size / 2, rotate: w.rot }}
               initial={{ scale: 0, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.6 } }}
               transition={{ delay: 0.16, type: "spring", stiffness: 400, damping: 18 }}
             >
-              <path d={webPath} fill="none" stroke="white" strokeWidth="0.9" strokeLinecap="round" />
+              <path d={webPath} fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
             </motion.svg>
           ))}
         </AnimatePresence>

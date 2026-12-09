@@ -220,7 +220,7 @@ const Home = () => {
           <div className="theme-shifter z-20">
             <Slider setLightMode={setLightMode} />
           </div>
-          <Page1 onNavigate={handleNavigation} webMode={webMode} onToggleWeb={toggleWeb} />
+          <Page1 onNavigate={handleNavigation} webMode={webMode} onToggleWeb={toggleWeb} lightMode={lightMode} />
         </section>
 
         <section id="page2" ref={page2Ref} className={sectionClass}>

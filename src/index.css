@@ -156,3 +156,7 @@ html.web-mode h3,
 html.web-mode span {
   cursor: crosshair;
 }
+html.spider-hover,
+html.spider-hover * {
+  cursor: pointer !important;
+}

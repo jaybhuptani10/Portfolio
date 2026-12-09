@@ -14,10 +14,10 @@ import { HackerText } from "../../utils/HackerText";
 import PropTypes from "prop-types";
 import StarBackground from "../StarBackground";
 import { CountUp } from "../../utils/CountUp";
-import HangingSpider from "../../fun/HangingSpider";
+import Hero3D from "../../fun/Hero3D";
 import { profile, stats } from "../../../data/portfolio";
 
-const Page1 = ({ onNavigate, webMode = false, onToggleWeb }) => {
+const Page1 = ({ onNavigate, webMode = false, onToggleWeb, lightMode = false }) => {
   const { roles } = profile;
   const [index, setIndex] = useState(0);
   const reduceMotion = useReducedMotion();
@@ -59,7 +59,7 @@ const Page1 = ({ onNavigate, webMode = false, onToggleWeb }) => {
       onMouseLeave={handleMouseLeave}
     >
       <StarBackground />
-      {onToggleWeb && <HangingSpider onClick={onToggleWeb} active={webMode} />}
+      {onToggleWeb && <Hero3D active={webMode} onToggle={onToggleWeb} lightMode={lightMode} />}
 
       {/* Cursor-following glow */}
       <motion.div
@@ -213,6 +213,7 @@ Page1.propTypes = {
   onNavigate: PropTypes.func,
   webMode: PropTypes.bool,
   onToggleWeb: PropTypes.func,
+  lightMode: PropTypes.bool,
 };
 
 export default Page1;
